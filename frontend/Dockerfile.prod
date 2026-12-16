@@ -25,8 +25,8 @@ ENV REACT_APP_DEFAULT_GUILD_ID=${REACT_APP_DEFAULT_GUILD_ID}
 ENV REACT_APP_DISCORD_CLIENT_ID=${REACT_APP_DISCORD_CLIENT_ID}
 ENV GENERATE_SOURCEMAP=${GENERATE_SOURCEMAP}
 
-# Build the app
-RUN npm run build
+# Build public assets and make them readable by the runtime user
+RUN npm run build && chmod -R a+rX build
 
 # Production stage
 FROM node:18-alpine
