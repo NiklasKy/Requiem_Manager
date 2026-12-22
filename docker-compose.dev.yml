@@ -77,7 +77,7 @@ services:
 
   # Frontend (Development with hot reload)
   frontend-dev:
-    image: node:22-alpine
+    image: node:25-alpine
     container_name: requiem-frontend-dev
     working_dir: /app
     volumes:
