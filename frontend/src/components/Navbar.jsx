@@ -17,16 +17,18 @@ import {
 } from '@mui/material';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import HomeIcon from '@mui/icons-material/Home';
-import EventIcon from '@mui/icons-material/Event';
-import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
-import NewspaperIcon from '@mui/icons-material/Newspaper';
-import HistoryIcon from '@mui/icons-material/History';
-import DashboardIcon from '@mui/icons-material/Dashboard';
-import PeopleIcon from '@mui/icons-material/People';
-import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
-import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import LogoutIcon from '@mui/icons-material/Logout';
+import {
+  Home as HomeIcon,
+  Event as EventIcon,
+  EmojiEvents as EmojiEventsIcon,
+  Newspaper as NewspaperIcon,
+  History as HistoryIcon,
+  Dashboard as DashboardIcon,
+  People as PeopleIcon,
+  AdminPanelSettings as AdminPanelSettingsIcon,
+  AccountCircle as AccountCircleIcon,
+  Logout as LogoutIcon,
+} from '@mui/icons-material';
 
 const MEMBER_NAV = [
   { path: '/', label: 'Home', icon: <HomeIcon sx={{ fontSize: 18 }} /> },

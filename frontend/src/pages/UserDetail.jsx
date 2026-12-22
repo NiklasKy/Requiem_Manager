@@ -51,7 +51,7 @@ const UserDetail = () => {
   const { userId } = useParams();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const guildId = searchParams.get('guild') || process.env.REACT_APP_DEFAULT_GUILD_ID || '123456789012345678';
+  const guildId = searchParams.get('guild') || import.meta.env.REACT_APP_DEFAULT_GUILD_ID || '123456789012345678';
 
   const [userStats, setUserStats] = useState(null);
   const [roleHistory, setRoleHistory] = useState([]);

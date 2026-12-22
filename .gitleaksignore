@@ -1,0 +1,4 @@
+# Historical Cloudflare PEM instructions containing only placeholder text.
+795c993a12966a3039f73af1cf5136c7f6973dad:setup-cloudflare-ssl.ps1:private-key:78
+0df1ff51c8dbeddbaa90dfca4f29c93b477bafa6:create-cloudflare-certs.ps1:private-key:51
+d3e2befb188c07473f0a383313ad1b332b1b70e1:CLOUDFLARE_SSL_SETUP.md:private-key:86

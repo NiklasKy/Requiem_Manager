@@ -1,0 +1,21 @@
+# Compose builds Dockerfile.prod from this directory. Public settings use build args.
+**
+!package.json
+!package-lock.json
+!index.html
+!run-vite.mjs
+!vite.config.js
+!public/**
+!src/**
+**/.env*
+**/node_modules
+**/secrets
+**/backups
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite-*
+**/*.sqlite3
+**/*.sqlite3-*
+**/*.key
+**/*.pem

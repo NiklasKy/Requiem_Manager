@@ -262,6 +262,10 @@ See the [Direct Message Reminder Guide](docs/DIRECT_MESSAGE_GUIDE.md) for permis
 
 ### Production Deployment
 
+The bot and API share `./data/tracking.db` through the `./data:/app/data` bind mount. The images contain empty `/app/data` and `/app/logs` directories. Before the first start on Linux, create `./data` and `./logs` on the host and grant the service user (UID 1001) read and write access to both directories. Preserve existing files and ownership on upgrades. Keep database backups outside the build context.
+
+Keep credentials in the root `.env` file. Compose passes the public frontend settings from `DOMAIN`, `DISCORD_GUILD_ID` and `DISCORD_CLIENT_ID` as build arguments. Both build contexts exclude local environment files. Rebuild the frontend after changing these public values.
+
 > **⚠️ IMPORTANT**: The Requiem Manager project uses a **separate Edge-Proxy** for SSL termination and HTTPS routing.
 
 **Setup Steps:**
@@ -333,19 +337,32 @@ python -m src.api.main
 ```
 
 **Frontend Setup:**
+
+Use Node.js 22.13+ on the 22.x line or Node.js 24 LTS for the frontend.
+The API and bot use Python 3.11. The Vite development server listens on
+`http://localhost:3001`. Its `/api` proxy
+targets `http://127.0.0.1:8000` locally and `http://api-dev:8000` in
+Compose. The development containers publish both ports on loopback only.
+
 ```bash
 # Navigate to frontend directory
 cd frontend
 
-# Install Node.js dependencies
-npm install
+# Install the locked dependencies and run the offline tests
+npm ci
+npm test
 
-# Start development server
+# Start Vite
 npm start
 
-# Build for production
+# Build the static site in frontend/build
 npm run build
 ```
+
+The npm scripts handle Windows checkouts with a `#` in the path. Set public
+frontend values in `frontend/.env.local` using `frontend/.env.example` as a
+template. Vite exposes the `REACT_APP_` prefix to browser code. Keep secrets
+in the backend environment. Leave `REACT_APP_API_URL` empty to use the proxy.
 
 ### Environment Configuration
 
@@ -381,7 +398,7 @@ API_HOST=0.0.0.0
 API_PORT=8000
 
 # Frontend Configuration
-REACT_APP_API_URL=http://localhost:8000
+REACT_APP_API_URL=
 REACT_APP_DEFAULT_GUILD_ID=your_guild_id_here
 REACT_APP_DISCORD_CLIENT_ID=your_oauth_client_id_here
 ```

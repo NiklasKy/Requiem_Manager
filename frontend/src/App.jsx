@@ -2,24 +2,24 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Box } from '@mui/material';
 import { ThemeProvider } from './contexts/ThemeContext';
-import { AuthProvider } from './contexts/AuthContext';
-import { useAuth } from './contexts/AuthContext';
+import { AuthProvider, useAuth } from './contexts/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import Navbar from './components/Navbar';
 import Login from './pages/Login';
 import AuthCallback from './pages/AuthCallback';
 import Unauthorized from './pages/Unauthorized';
 import LandingPage from './pages/LandingPage';
-import MemberHome from './pages/MemberHome';
-import Dashboard from './pages/Dashboard';
-import Users from './pages/Users';
-import UserDetail from './pages/UserDetail';
-import RecentChanges from './pages/RecentChanges';
-import AdminPanel from './pages/AdminPanel';
-import Profile from './pages/Profile';
-import Events from './pages/Events';
-import Leaderboard from './pages/Leaderboard';
-import News from './pages/News';
+
+const MemberHome = React.lazy(() => import('./pages/MemberHome'));
+const Dashboard = React.lazy(() => import('./pages/Dashboard'));
+const Users = React.lazy(() => import('./pages/Users'));
+const UserDetail = React.lazy(() => import('./pages/UserDetail'));
+const RecentChanges = React.lazy(() => import('./pages/RecentChanges'));
+const AdminPanel = React.lazy(() => import('./pages/AdminPanel'));
+const Profile = React.lazy(() => import('./pages/Profile'));
+const Events = React.lazy(() => import('./pages/Events'));
+const Leaderboard = React.lazy(() => import('./pages/Leaderboard'));
+const News = React.lazy(() => import('./pages/News'));
 
 /**
  * Layout wrapper for all authenticated pages.
@@ -30,7 +30,9 @@ const AuthLayout = ({ children }) => (
   <Box sx={{ display: 'flex', flexDirection: 'column', height: '100vh', overflow: 'hidden' }}>
     <Navbar />
     <Box sx={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'hidden', bgcolor: '#08080f' }}>
-      {children}
+      <React.Suspense fallback={<Box role="status" sx={{ p: 3 }}>Loading...</Box>}>
+        {children}
+      </React.Suspense>
     </Box>
   </Box>
 );
@@ -63,7 +65,7 @@ function App() {
               <Route path="/auth/callback" element={<AuthCallback />} />
               <Route path="/unauthorized" element={<Unauthorized />} />
 
-              {/* Protected routes — all wrapped in AuthLayout */}
+              {/* Protected routes â€” all wrapped in AuthLayout */}
               <Route
                 path="/*"
                 element={

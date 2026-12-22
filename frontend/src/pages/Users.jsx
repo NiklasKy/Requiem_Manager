@@ -190,7 +190,7 @@ const Users = () => {
   const navigate = useNavigate();
   const colors = useThemeColors();
 
-  const defaultGuildId = process.env.REACT_APP_DEFAULT_GUILD_ID || '123456789012345678';
+  const defaultGuildId = import.meta.env.REACT_APP_DEFAULT_GUILD_ID || '123456789012345678';
   const debouncedSearchQuery = useDebounce(searchQuery, 200);
 
   const isSearching = debouncedSearchQuery.length >= 2;

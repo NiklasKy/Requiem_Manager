@@ -21,10 +21,9 @@ RUN pip install --no-cache-dir --upgrade pip && \
 
 # Copy source code
 COPY src/ ./src/
-COPY data/ ./data/
 
-# Create logs directory
-RUN mkdir -p logs
+# Compose mounts the shared SQLite database and logs at runtime.
+RUN mkdir -p data logs
 
 # Create non-root user
 RUN useradd -m -u 1001 apiuser && \

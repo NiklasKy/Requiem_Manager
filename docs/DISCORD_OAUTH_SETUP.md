@@ -47,10 +47,11 @@ ADMIN_ROLE_IDS=123456789012345678,987654321098765432
 ADMIN_USER_IDS=242292116833697792
 ```
 
-For the frontend, create `frontend/.env`:
+For local development, create `frontend/.env.local`. Leave the URL empty so
+Vite proxies `/api` requests. Only use public values in `REACT_APP_` variables.
 
 ```env
-REACT_APP_API_URL=http://localhost:8000
+REACT_APP_API_URL=
 REACT_APP_DEFAULT_GUILD_ID=your_guild_id_here
 REACT_APP_DISCORD_CLIENT_ID=your_client_id_here
 ```

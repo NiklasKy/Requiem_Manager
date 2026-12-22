@@ -42,7 +42,7 @@ services:
     container_name: requiem-api-dev
     restart: unless-stopped
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     volumes:
       - ./data:/app/data
       - ./logs:/app/logs
@@ -77,20 +77,21 @@ services:
 
   # Frontend (Development with hot reload)
   frontend-dev:
-    image: node:18-alpine
+    image: node:22-alpine
     container_name: requiem-frontend-dev
     working_dir: /app
     volumes:
       - ./frontend:/app
       - /app/node_modules
     ports:
-      - "3001:3000"
+      - "127.0.0.1:3001:3000"
     environment:
       - REACT_APP_API_URL=
+      - API_PROXY_TARGET=http://api-dev:8000
       - REACT_APP_DEFAULT_GUILD_ID=${DISCORD_GUILD_ID}
       - CHOKIDAR_USEPOLLING=true
       - REACT_APP_DISCORD_CLIENT_ID=${DISCORD_CLIENT_ID}
-    command: sh -c "npm install && npm start"
+    command: sh -c "npm ci --ignore-scripts --no-audit --no-fund && npm start -- --host 0.0.0.0 --port 3000"
     depends_on:
       - api-dev
     networks:

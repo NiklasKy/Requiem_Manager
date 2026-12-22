@@ -62,7 +62,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const startDiscordLogin = () => {
-    const clientId = process.env.REACT_APP_DISCORD_CLIENT_ID;
+    const clientId = import.meta.env.REACT_APP_DISCORD_CLIENT_ID;
     const redirectUri = `${window.location.origin}/auth/callback`;
 
     if (!clientId) {

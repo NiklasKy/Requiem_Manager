@@ -1,0 +1,31 @@
+# Bot and API images need code and audio. Runtime files live on bind mounts.
+**
+!requirements.txt
+!src/**/*.py
+!sounds/**/*.ogg
+!sounds/**/*.mp3
+!sounds/**/*.wav
+
+# The separate root-level Dockerfile.frontend uses this context too.
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/run-vite.mjs
+!frontend/vite.config.js
+!frontend/src/**
+!frontend/public/**
+!frontend/nginx.conf
+
+# Exclude local files even inside a permitted source directory.
+**/.env*
+**/node_modules
+**/secrets
+**/backups
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite-*
+**/*.sqlite3
+**/*.sqlite3-*
+**/*.key
+**/*.pem

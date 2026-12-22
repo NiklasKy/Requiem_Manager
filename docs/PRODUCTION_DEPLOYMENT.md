@@ -157,12 +157,11 @@ API_PORT=8000
 DOMAIN=yourdomain.com
 ```
 
-Create `frontend/.env.production`:
-```env
-REACT_APP_API_URL=https://yourdomain.com/api
-REACT_APP_DEFAULT_GUILD_ID=your_production_guild_id
-REACT_APP_DISCORD_CLIENT_ID=your_production_client_id
-```
+Production Compose passes the public domain, guild ID and Discord client ID
+to Vite at build time. Keep `DOMAIN`, `DISCORD_GUILD_ID` and `DISCORD_CLIENT_ID`
+in the root `.env` and rebuild the frontend when they change. The build context
+excludes frontend environment files. For manual builds, `REACT_APP_API_URL`
+is the origin without `/api`. The client adds the endpoint path.
 
 ## 🔒 Step 4: SSL Certificate Setup (Recommended Methods)
 

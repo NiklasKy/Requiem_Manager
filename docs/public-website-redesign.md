@@ -59,7 +59,7 @@ The fixed invitation `https://discord.gg/requiem-community` was verified against
 
 ## Social link previews
 
-`frontend/public/index.html` declares the public title, description, canonical URL, Open Graph metadata, and a `summary_large_image` Twitter card in the initial HTML. A crawler does not need to execute React to discover them. The document, Open Graph, and Twitter titles agree with the community's requested wording: **Requiem | Hardcore MMO Community**. The description introduces the community, both divisions, PvP, and Discord applications. The canonical URL and `og:url` both identify `https://requiem-guild.com/`.
+`frontend/index.html` declares the public title, description, canonical URL, Open Graph metadata, and a `summary_large_image` Twitter card in the initial HTML. A crawler does not need to execute React to discover them. The document, Open Graph, and Twitter titles agree with the community's requested wording: **Requiem | Hardcore MMO Community**. The description introduces the community, both divisions, PvP, and Discord applications. The canonical URL and `og:url` both identify `https://requiem-guild.com/`.
 
 Both preview formats reference the absolute HTTPS URL `https://requiem-guild.com/artwork/requiem-social-v1.png`. This is an unchanged copy of the community's supplied 1920 x 1080 PNG banner, approximately 502 kB, with matching SHA-256 hashes. The image metadata includes its MIME type, dimensions, and a description of the skull artwork and wordmark. The versioned filename allows future artwork revisions to use a distinct asset URL. The social image is separate from the compressed WebP poster and is not requested by the homepage itself.
 
